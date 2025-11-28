@@ -1,0 +1,30 @@
+import React, { useState } from "react";
+
+export default function StudentForm() {
+  const [step, setStep] = useState(1);
+  const [data, setData] = useState({ name:"", email:"", phone:"", course:"", year:"", id:"" });
+
+  const handleChange = e => setData({ ...data, [e.target.name]: e.target.value });
+
+  return (
+    <form onSubmit={e => { e.preventDefault(); alert("Submitted!"); }}>
+      {step === 1 ? (
+        <>
+          <input name="name" placeholder="Name" onChange={handleChange} />
+          <input name="email" placeholder="Email" onChange={handleChange} />
+          <input name="phone" placeholder="Phone" onChange={handleChange} />
+          <button type="button" onClick={() => setStep(2)}>Next</button>
+        </>
+      ) : (
+        <>
+          <input name="course" placeholder="Course" onChange={handleChange} />
+          <input name="year" placeholder="Year" onChange={handleChange} />
+          <input name="id" placeholder="Student ID" onChange={handleChange} />
+          <button type="button" onClick={() => setStep(1)}>Back</button>
+          <button type="submit">Submit</button>
+        </>
+      )}
+    </form>
+  );
+}
+
